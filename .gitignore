@@ -1,0 +1,64 @@
+# ---------------------------------------------------------------------------
+# Dependencies and build output
+# ---------------------------------------------------------------------------
+node_modules/
+dist/
+build/
+out/
+.next/
+coverage/
+*.tsbuildinfo
+
+# ---------------------------------------------------------------------------
+# Environment and secrets  (NFR-01 / FR-16.3: secrets never enter source control)
+# ---------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+secrets/
+
+# ---------------------------------------------------------------------------
+# Local runtime artifacts
+# ---------------------------------------------------------------------------
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+storage/
+uploads/
+tmp/
+temp/
+
+# ---------------------------------------------------------------------------
+# Database dumps, exports and generated reports
+# ---------------------------------------------------------------------------
+*.sql.gz
+*.dump
+*.bak
+/exports/
+
+# ---------------------------------------------------------------------------
+# Test and tooling caches
+# ---------------------------------------------------------------------------
+playwright-report/
+test-results/
+.nyc_output/
+.eslintcache
+.cache/
+
+# ---------------------------------------------------------------------------
+# Editors and operating systems
+# ---------------------------------------------------------------------------
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
