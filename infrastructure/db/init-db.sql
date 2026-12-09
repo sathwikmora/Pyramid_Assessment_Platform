@@ -17,15 +17,18 @@
 \set ON_ERROR_STOP on
 
 -- Fail early and loudly if the password variable was not supplied.
-SELECT CASE
-         WHEN :'app_password' = '' OR :'app_password' = 'app_password'
-         THEN 'ERROR: pass -v app_password=<password>'::text
-         ELSE 'ok'
-       END AS password_check
-\gset
-\if :password_check
+\if :{?app_password}
 \else
   \echo 'Refusing to run: supply -v app_password=<password>.'
+  \quit 1
+\endif
+
+-- An empty or placeholder password is treated as a mistake, not a default.
+SELECT (:'app_password' <> '' AND :'app_password' <> 'CHANGE_ME') AS app_password_usable
+\gset
+\if :app_password_usable
+\else
+  \echo 'Refusing to run: app_password is empty or still CHANGE_ME.'
   \quit 1
 \endif
 
